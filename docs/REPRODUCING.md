@@ -31,6 +31,12 @@ each stage. A failure stops the workflow immediately.
 9. Verify the motivating AUROC/geometry, training coverage, task means and
    fixed-seed paired-bootstrap/McNemar comparisons.
 
+10. Join the historical scores to the 4,000 saved rollout records and compare
+    the 32 learned-to-shuffle distances with all 496 shuffle pairs.
+11. Train the four-bit policies with four reward rules and compare every seed's
+    endpoint, interval, checkpoint mean and local derivative. See the
+    [experiment protocol](../experiments/credit/PROTOCOL.md).
+
 The final `verification.json` reports structured output comparisons and
 explicitly states the scope. Original training and model backpropagation are
 not part of this CPU command. The paired comparison repeats the saved

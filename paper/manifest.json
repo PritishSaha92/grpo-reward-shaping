@@ -1,9 +1,9 @@
 {
   "file": "grpo-reward-shaping.pdf",
-  "sha256": "c20a85850deb85798810eae596fb64fd64dbaa4ec18813e032673e5d40789f9b",
+  "sha256": "00fbe9723b0f007826f68ae43269ec87048151e8ebd5b59f1c53268a589dc1cf",
   "title": "What Survives Group Normalization? A Credit-Assignment Audit of Reward Shaping in GRPO",
-  "snapshot_date": "2026-12-16",
-  "pages": 16,
+  "snapshot_date": "2026-12-24",
+  "pages": 17,
   "main_content_pages": 7,
   "figure_count": 9,
   "status": "Author manuscript; no acceptance claim"

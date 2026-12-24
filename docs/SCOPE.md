@@ -9,6 +9,7 @@
 | Oracle-conditioned diagnostic | 1,460 scorable completions | Pooled AUROC 0.711 |
 | Within-prompt diagnostic pairs | 1,944 pairs in 165 prompts | Pair-weighted AUROC 0.618 |
 | Historical training coverage | 2,000 groups of 16 | 163 all-wrong, 1,570 mixed, 267 all-correct |
+| Four-bit task | Two policies, four rules, 256 paired seeds per setting | Exact success after 50 steps. Primary and three exploratory settings. |
 | Earlier gradient pilot | 32 groups | Labelled subset analysis only |
 
 The fresh generation sample has 47 all-wrong, 185 mixed and 268 all-correct

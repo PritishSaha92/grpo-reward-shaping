@@ -81,7 +81,10 @@ def main():
     # These reports include provenance hashes; the numerical fields are checked
     # by the validators rather than confusing an export hash with a new result.
     stage('11_historical',[ROOT/'scripts/reproduce_history.py','--root',work/'historical','--output',out/'historical'])
-    report={'status':'PASS','scope':'CPU arithmetic from saved inputs and gradients; no decoding, model backpropagation or training',
+    for label in ('audit', 'learning'):
+        stage('12_credit_'+label, [work/'credit'/(label+'.py'), '--output', out/'credit'/(label+'.json')])
+        compare('credit', work/'credit', out/'credit', [label+'.json'])
+    report={'status':'PASS','scope':'Saved Qwen records and four-bit policy training on CPU. No Qwen decoding, backpropagation or training.',
         'stages':stages,'output_comparisons':checks,'verified_outputs':len(checks),
         'byte_identical_outputs':sum(c['byte_identical'] for c in checks.values()),
         'comparison_policy':{'relative_tolerance':RTOL,'absolute_tolerance':ATOL,

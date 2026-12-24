@@ -1,6 +1,10 @@
 # Release verification
 
-## Current portability and manuscript update, 28 November 2026
+## 24 December 2026 revision
+
+The CPU workflow now also checks the sign and coverage audit and reruns the four-bit experiment. The original 33 comparisons are retained. Verification reports below describe earlier snapshots. The current PDF and numerical files are identified by the release checksums. Any hosted CI result applies to the commit on which it ran.
+
+## Portability and manuscript update, 28 November 2026
 
 The full CPU workflow passed in 99 seconds on Windows (Python 3.12.7), with all
 33 regenerated outputs still byte-identical. The new comparison layer also
@@ -15,8 +19,7 @@ successful Ubuntu and Windows jobs. The macOS job was cancelled before executing
 the tests with the annotation `macos-14-arm64-us-default is not supported`.
 The workflow now selects `macos-15`, listed in GitHub's
 [supported runner images](https://github.com/actions/runner-images#available-images).
-This corrected configuration must be pushed and run before macOS execution can
-be reported as verified. Earlier byte-identity reports below describe their
+The subsequent run on commit `aa0062c` passed on macOS 15, Ubuntu and Windows according to the recorded GitHub Actions screenshot. Earlier byte-identity reports below describe their
 original local Windows runs.
 
 The manuscript PDF now includes the focused introduction and practical-takeaway
@@ -57,7 +60,7 @@ Machine-readable records are in `../provenance/verification/`. The complete
 reproduction reports every compared output separately. The checksum verifier
 can detect changes to the distributed files before recomputation.
 
-The CPU verification does not reconstruct omitted original training, recover
+The original CPU verification did not reconstruct omitted original training, recover
 missing generation-time prompt IDs, rerun 7B backpropagation, or rank learning
 quality. The optional model code was tested with a tiny randomly initialized
 model; the scientific 7B results remain the supplied completed replay.

@@ -203,5 +203,15 @@
     "record": "provenance/verification/original_cpu_validation.json",
     "sha256": "715d688c4f51b224e012128a5afb2e99474995041dd103a317146b0cb73d3539",
     "scope": "Original CPU validation report; current standalone verification is recorded separately."
+  },
+  "credit_audit": {
+    "record": "experiments/credit/audit.json",
+    "sha256": "5a77ce7dc357226f4d7fa478e7909ec33105b961620b13002dec639b9cd4c0e0",
+    "scope": "Sign changes, structural opportunity and paired shuffle distances on saved records."
+  },
+  "credit_learning": {
+    "record": "experiments/credit/learning.json",
+    "sha256": "af11097f9dcf9accdfa2a5148444d1f4a367a7040ba603d75f6caff4f3ebe31e",
+    "scope": "Four-bit task only. Main design and three exploratory sensitivity checks."
   }
 }

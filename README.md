@@ -7,7 +7,7 @@
   <a href="docs/RESULTS.md">Results</a>
 </p>
 
-A reward can predict correctness without adding much new direction after GRPO normalizes it. And when shaping does change the advantages, their geometry still cannot tell us whether the right completions received credit.
+A penalty can leave a wrong answer above the group mean. In a saved MATH-500 sample, 32 of 650 penalized failures received positive advantages. Which failures get that credit can change the policy gradient even when its advantage statistics look identical.
 
 This repository accompanies our study of that distinction in GRPO training of Qwen2.5-Math-7B. It contains the offline analyses, saved model-gradient results and code needed to reproduce the reported calculations.
 
@@ -41,7 +41,7 @@ The workflow writes its reports to `reproduced/`, leaving the supplied evidence 
 python scripts/reproduce.py --output reproduced-again
 ```
 
-This recomputes the analyses from saved rewards and gradient summaries. Running model backpropagation again is a separate workflow described in [Model replay](docs/MODEL_REPLAY.md). The [reproduction guide](docs/REPRODUCING.md) explains each CPU stage and figure regeneration.
+This recomputes the analyses from saved rewards and gradient summaries and trains two small policies on a [four-bit task](experiments/credit/PROTOCOL.md). Running model backpropagation again is a separate workflow described in [Model replay](docs/MODEL_REPLAY.md). The [reproduction guide](docs/REPRODUCING.md) explains each CPU stage and figure regeneration.
 
 ## Main findings
 
@@ -82,6 +82,10 @@ The experiment directories retain the paths used by the reproduction scripts. St
 This is a fixed-sample study of one model and benchmark. Replay prompts were reconstructed because the original prompt token IDs were not saved. The original learned head also had a gradient-clearing/clipping defect. The recorded task comparison and later analysis do not isolate normalization as the cause of its training outcome.
 
 Corrected multi-seed training and new decoding are not included. The original evaluation, later generation sample and training history have different populations; [scope notes](docs/SCOPE.md) keep them separate. The [verification report](docs/VERIFICATION.md) states what can be reproduced from this release.
+
+## Does the assignment help?
+
+We tested this separately on a task with one winning four-bit word. Each policy saw 16 samples per update for 50 updates. Assigning smaller penalties to words with fewer failed checks changed final success relative to shuffling by **+22.76 percentage points** with four shared bit logits and **−0.99 points** with 16 separate word logits. These are paired comparisons across 256 seeds. The language-model study still leaves the learning effect of the distance score open.
 
 ## Citation
 

@@ -8,6 +8,8 @@ claims to their hashed source records.
 
 | Paper result | Primary record | Reproduction |
 |---|---|---|
+| Signs, opportunity and shuffle distances | experiments/credit/audit.json | Credit audit stage |
+| Four-bit learning experiment | experiments/credit/learning.json | Credit learning stage |
 | Three rules × two normalizations | `experiments/offline/results/summary.json`; `results/tables/full_geometry.csv` | `scripts/reproduce.py`, offline stage |
 | Length calibration and censoring | `experiments/offline/results/calibration.json`; `censoring_report.json` | Offline stage |
 | Structural opportunity and rank association | `experiments/offline/results/summary.json`; `group_metrics.csv`; `length_association.csv` | Offline stage |

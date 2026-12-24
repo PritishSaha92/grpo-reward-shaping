@@ -1,0 +1,234 @@
+{
+  "training": {
+    "groups": 2000,
+    "mixed": 1570,
+    "opportunity": 1361,
+    "blocks_of_500": [
+      {
+        "groups": 500,
+        "mixed": 454,
+        "opportunity": 436
+      },
+      {
+        "groups": 500,
+        "mixed": 395,
+        "opportunity": 329
+      },
+      {
+        "groups": 500,
+        "mixed": 364,
+        "opportunity": 305
+      },
+      {
+        "groups": 500,
+        "mixed": 357,
+        "opportunity": 291
+      }
+    ]
+  },
+  "original": {
+    "groups": 500,
+    "mixed": 10,
+    "opportunity": 5,
+    "correct": 2954,
+    "any_correct": 373,
+    "one_parsed_answer": 484
+  },
+  "later": {
+    "groups": 500,
+    "mixed": 185,
+    "opportunity": 132,
+    "correct": 2974,
+    "any_correct": 453,
+    "one_parsed_answer": 274
+  },
+  "signs": {
+    "eligible_failures": 650,
+    "positive_failures": 32,
+    "positive_groups": 16,
+    "possible_groups": 63,
+    "by_correct_count": {
+      "1": 27,
+      "2": 5
+    },
+    "outside_diagnostic": 27,
+    "diagnostic_groups": 165,
+    "pairs": 1944,
+    "wins": 1202.0,
+    "within_auc": 0.6183127572016461,
+    "records": [
+      {
+        "group_id": "test/precalculus/1146.json",
+        "sample_idx": 0,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/precalculus/1146.json",
+        "sample_idx": 3,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/precalculus/1146.json",
+        "sample_idx": 4,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/precalculus/1146.json",
+        "sample_idx": 7,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/geometry/183.json",
+        "sample_idx": 2,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/geometry/547.json",
+        "sample_idx": 0,
+        "correct_count": 2
+      },
+      {
+        "group_id": "test/geometry/547.json",
+        "sample_idx": 3,
+        "correct_count": 2
+      },
+      {
+        "group_id": "test/geometry/229.json",
+        "sample_idx": 1,
+        "correct_count": 2
+      },
+      {
+        "group_id": "test/geometry/826.json",
+        "sample_idx": 1,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/geometry/826.json",
+        "sample_idx": 4,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/geometry/826.json",
+        "sample_idx": 6,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/algebra/1184.json",
+        "sample_idx": 2,
+        "correct_count": 2
+      },
+      {
+        "group_id": "test/precalculus/1201.json",
+        "sample_idx": 1,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/precalculus/1201.json",
+        "sample_idx": 5,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/precalculus/1201.json",
+        "sample_idx": 6,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/geometry/465.json",
+        "sample_idx": 3,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/counting_and_probability/238.json",
+        "sample_idx": 5,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/intermediate_algebra/955.json",
+        "sample_idx": 0,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/intermediate_algebra/955.json",
+        "sample_idx": 1,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/counting_and_probability/188.json",
+        "sample_idx": 2,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/counting_and_probability/188.json",
+        "sample_idx": 3,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/precalculus/1133.json",
+        "sample_idx": 0,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/counting_and_probability/731.json",
+        "sample_idx": 7,
+        "correct_count": 2
+      },
+      {
+        "group_id": "test/number_theory/679.json",
+        "sample_idx": 1,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/number_theory/679.json",
+        "sample_idx": 5,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/number_theory/679.json",
+        "sample_idx": 7,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/counting_and_probability/1003.json",
+        "sample_idx": 1,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/counting_and_probability/1003.json",
+        "sample_idx": 3,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/counting_and_probability/1003.json",
+        "sample_idx": 7,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/intermediate_algebra/1350.json",
+        "sample_idx": 0,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/intermediate_algebra/1350.json",
+        "sample_idx": 1,
+        "correct_count": 1
+      },
+      {
+        "group_id": "test/intermediate_algebra/1350.json",
+        "sample_idx": 6,
+        "correct_count": 1
+      }
+    ]
+  },
+  "replay": {
+    "learned_shuffle": {
+      "count": 32,
+      "median": 0.24831809394361012,
+      "exact_rms": 0.24600471081577796
+    },
+    "shuffle_shuffle": {
+      "count": 496,
+      "median": 0.23884404763584072,
+      "exact_rms": 0.24109120878165874
+    }
+  }
+}

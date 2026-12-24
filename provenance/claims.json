@@ -211,7 +211,7 @@
   },
   "credit_learning": {
     "record": "experiments/credit/learning.json",
-    "sha256": "af11097f9dcf9accdfa2a5148444d1f4a367a7040ba603d75f6caff4f3ebe31e",
-    "scope": "Four-bit task only. Main design and three exploratory sensitivity checks."
+    "sha256": "5a16aa460f966af3682e820cce5837962ecb0bceff7c27e166ef226143b87444",
+    "scope": "Four-bit task only. Primary ordered vs shuffled and secondary ordered vs binary contrasts, plus three exploratory sensitivity checks."
   }
 }

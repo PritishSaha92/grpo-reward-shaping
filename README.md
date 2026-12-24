@@ -85,7 +85,7 @@ Corrected multi-seed training and new decoding are not included. The original ev
 
 ## Does the assignment help?
 
-We tested this separately on a task with one winning four-bit word. Each policy saw 16 samples per update for 50 updates. Assigning smaller penalties to words with fewer failed checks changed final success relative to shuffling by **+22.76 percentage points** with four shared bit logits and **−0.99 points** with 16 separate word logits. These are paired comparisons across 256 seeds. The language-model study still leaves the learning effect of the distance score open.
+We tested this separately on a task with one winning four-bit word. Each policy saw 16 samples per update for 50 updates. Assigning smaller penalties to words with fewer failed checks changed final success relative to shuffling by **+22.76 percentage points** with four shared bit logits and **−0.99 points** with 16 separate word logits. Against binary rewards, the corresponding differences were **+12.97** and **−9.31** points. See the [paired intervals across 256 seeds](docs/RESULTS.md#learning-on-a-four-bit-task). The language-model study still leaves the learning effect of the distance score open.
 
 ## Citation
 

@@ -10,10 +10,12 @@ The median distance from the learned gradient to 32 reassignments was 24.83% of 
 
 ## Learning on a four-bit task
 
-| Policy | Binary | Ordered | Shuffled | Reversed | Ordered minus shuffled, pp (paired 95% interval) |
-|---|---:|---:|---:|---:|---:|
-| Four bit logits | 54.57% | 67.54% | 44.78% | 6.69% | +22.76 [22.30, 23.22] |
-| Sixteen word logits | 88.37% | 79.06% | 80.05% | 79.92% | −0.99 [−1.08, −0.89] |
+| Policy | Binary | Ordered | Shuffled | Reversed | Ordered − shuffled (pp) | Ordered − binary (pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| Four bit logits | 54.57% | 67.54% | 44.78% | 6.69% | +22.76 [22.30, 23.22] | +12.97 [12.67, 13.26] |
+| Sixteen word logits | 88.37% | 79.06% | 80.05% | 79.92% | −0.99 [−1.08, −0.89] | −9.31 [−9.79, −8.83] |
+
+The last two columns give paired differences in percentage points with unadjusted 95% Student intervals. The shuffle comparison was primary. The comparison with binary rewards is a secondary analysis of the same seeds.
 
 These are mean exact success probabilities after 50 on-policy updates, over 256 paired seeds. Each policy started uniform (6.25%). [Protocol](../experiments/credit/PROTOCOL.md) and [per-seed results](../experiments/credit/learning.json). This controlled task does not test the learned distance or reasoning generalization.
 

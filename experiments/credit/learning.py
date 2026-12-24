@@ -57,6 +57,9 @@ def diagnostic(model):
         step = 1e-5
         fd = (probabilities(param + step*g, model) - probabilities(param - step*g, model))[0, -1] / (2*step)
         np.testing.assert_allclose(slope, fd, atol=1e-10)
+        if model == 'categorical':
+            # At uniform logits the success score is 15/256 and each failure scores -1/256.
+            np.testing.assert_allclose(slope, w[0, -1] / (16 * a.shape[1]), atol=1e-14)
         result[arm] = float(slope)
     if model == 'categorical':
         for arm in ('ordered', 'shuffled', 'reversed'):
@@ -102,10 +105,17 @@ def run(model, uniforms, ranks, lr=LR):
             if step+1 in (1, 10, 25, 50):
                 curves[arm][str(step+1)] = float(prob[:, -1].mean())
         endpoints[arm] = prob[:, -1].copy()
-    diff = endpoints['ordered'] - endpoints['shuffled']
-    delta = float(diff.mean())
-    width = float(t.ppf(.975, SEEDS - 1) * diff.std(ddof=1) / np.sqrt(SEEDS))
-    return dict(curves=curves, ordered_minus_shuffled=delta, ci95=[delta-width, delta+width],
+    def paired(control):
+        diff = endpoints['ordered'] - endpoints[control]
+        delta = float(diff.mean())
+        width = float(t.ppf(.975, SEEDS - 1) * diff.std(ddof=1) / np.sqrt(SEEDS))
+        return delta, [delta-width, delta+width]
+
+    delta, interval = paired('shuffled')
+    # Secondary comparison on the same endpoints, added after the original analysis.
+    vs_binary, binary_interval = paired('binary')
+    return dict(curves=curves, ordered_minus_shuffled=delta, ci95=interval,
+                ordered_minus_binary=vs_binary, ordered_minus_binary_ci95=binary_interval,
                 initial_enumerated_slopes=diagnostic(model),
                 endpoints={name: x.tolist() for name, x in endpoints.items()})
 
